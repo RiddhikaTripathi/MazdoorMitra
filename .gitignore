@@ -1,0 +1,35 @@
+.env
+*.db
+*.sqlite3
+data/
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+frontend/dist/
+
+# Environment files
+.env.*
+!.env.example
+
+# SQLite databases
+*.sqlite
+
+# Python bytecode
+*.py[cod]
+
+# Environment files
+.env.*
+!.env.example
+
+# SQLite
+*.sqlite
+*.sqlite-journal
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

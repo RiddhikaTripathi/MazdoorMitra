@@ -1,0 +1,20 @@
+# One command: docker compose up --build   → http://localhost:8080
+# No secrets or API keys are needed.
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8000"
+    environment:
+      DATABASE_PATH: /data/mazdoormitra.db
+    volumes:
+      - mazdoormitra-data:/data   # SQLite persists across restarts
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/api/health').status==200 else 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mazdoormitra-data:
